@@ -59,6 +59,8 @@ type SearchCriteria struct {
 	Or  [][2]SearchCriteria
 
 	ModSeq *SearchCriteriaModSeq // requires CONDSTORE
+
+	GmailRaw []string // requires X-GM-EXT-1
 }
 
 // And intersects two search criteria.
@@ -74,6 +76,7 @@ func (criteria *SearchCriteria) And(other *SearchCriteria) {
 	criteria.Header = append(criteria.Header, other.Header...)
 	criteria.Body = append(criteria.Body, other.Body...)
 	criteria.Text = append(criteria.Text, other.Text...)
+	criteria.GmailRaw = append(criteria.GmailRaw, other.GmailRaw...)
 
 	criteria.Flag = append(criteria.Flag, other.Flag...)
 	criteria.NotFlag = append(criteria.NotFlag, other.NotFlag...)

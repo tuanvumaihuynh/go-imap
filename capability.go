@@ -76,6 +76,10 @@ const (
 	CapInProgress       Cap = "INPROGRESS"         // RFC 9585
 )
 
+// CapGmailExt1 is the capability of Gmail's IMAP extensions: the X-GM-MSGID,
+// X-GM-THRID and X-GM-LABELS fetch items and the X-GM-RAW search key.
+const CapGmailExt1 Cap = "X-GM-EXT-1"
+
 var imap4rev2Caps = CapSet{
 	CapNamespace:    {},
 	CapUnselect:     {},

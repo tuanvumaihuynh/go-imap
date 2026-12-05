@@ -20,6 +20,11 @@ type FetchOptions struct {
 	BinarySectionSize []*FetchItemBinarySectionSize // requires IMAP4rev2 or BINARY
 	ModSeq            bool                          // requires CONDSTORE
 
+	// Require X-GM-EXT-1
+	GmailMsgID  bool
+	GmailThrID  bool
+	GmailLabels bool
+
 	ChangedSince uint64 // requires CONDSTORE
 }
 
